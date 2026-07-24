@@ -37,6 +37,7 @@ $active = static fn(string $path): string => str_starts_with($uri, $path) ? 'act
             <?php if (in_array($role, ['super_admin', 'manager'], true)): ?>
                 <a class="nav-link <?= $active('/admin/settings') ?>" href="<?= e(base_url('/admin/settings')) ?>"><i class="bi bi-gear"></i> Settings</a>
                 <a class="nav-link <?= $active('/admin/admins') ?>" href="<?= e(base_url('/admin/admins')) ?>"><i class="bi bi-shield-lock"></i> Admin Users</a>
+                <a class="nav-link <?= $active('/admin/demo') ?>" href="<?= e(base_url('/admin/demo')) ?>"><i class="bi bi-database-fill-add"></i> Demo Data</a>
                 <a class="nav-link <?= $active('/admin/system-update') ?>" href="<?= e(base_url('/admin/system-update')) ?>"><i class="bi bi-cloud-arrow-down"></i> System Update</a>
             <?php endif; ?>
         </nav>

@@ -36,6 +36,11 @@
     RewriteRule ^uploads/.*\.(php|phtml|phar|php[0-9])$ - [F]
 </IfModule>
 
+# ---- Ensure SVG images (incl. generated demo images) serve correctly --------
+<IfModule mod_mime.c>
+    AddType image/svg+xml .svg .svgz
+</IfModule>
+
 # ---- Disable directory listing ---------------------------------------------
 Options -Indexes
 

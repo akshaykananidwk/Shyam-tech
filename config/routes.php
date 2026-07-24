@@ -30,6 +30,7 @@ use App\Controllers\Admin\ReviewController as AdminReview;
 use App\Controllers\Admin\SettingController as AdminSetting;
 use App\Controllers\Admin\ReportController as AdminReport;
 use App\Controllers\Admin\SystemUpdateController;
+use App\Controllers\Admin\DemoController;
 
 // ---------------------------------------------------------------- Storefront
 $router->get('/', [HomeController::class, 'index']);
@@ -140,6 +141,11 @@ $router->post('/admin/settings', [AdminSetting::class, 'save'], ['role:manager']
 $router->get('/admin/admins', [AdminSetting::class, 'admins'], ['role:manager']);
 $router->post('/admin/admins/store', [AdminSetting::class, 'storeAdmin'], ['role:manager']);
 $router->post('/admin/admins/{id}/delete', [AdminSetting::class, 'deleteAdmin'], ['role:manager']);
+
+// Demo data tools
+$router->get('/admin/demo', [DemoController::class, 'index'], ['role:manager']);
+$router->post('/admin/demo/seed', [DemoController::class, 'seed'], ['role:manager']);
+$router->post('/admin/demo/clear', [DemoController::class, 'clear'], ['role:manager']);
 
 // System Update (super_admin only enforced inside controller)
 $router->get('/admin/system-update', [SystemUpdateController::class, 'index'], ['role:manager']);
