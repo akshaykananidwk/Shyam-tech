@@ -83,8 +83,15 @@ final class SystemUpdateController extends Controller
         $adminName = (string) (Auth::adminUser()['name'] ?? '');
         session_write_close();
 
-        @set_time_limit(0);
-        @ignore_user_abort(true);
+        // These may be disabled via php.ini disable_functions on shared hosting;
+        // in PHP 8 a disabled function is undefined and @ does not suppress the
+        // fatal Error, so we must guard with function_exists().
+        if (function_exists('set_time_limit')) {
+            @set_time_limit(0);
+        }
+        if (function_exists('ignore_user_abort')) {
+            @ignore_user_abort(true);
+        }
 
         $result = $this->updater()->runUpdate(
             function (string $step, int $percent, string $status, bool $ok) use ($progressFile): void {
