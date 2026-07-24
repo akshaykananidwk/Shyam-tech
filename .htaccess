@@ -1,0 +1,26 @@
+# =============================================================================
+#  Root .htaccess — used ONLY when the hosting DocumentRoot is the project root
+#  instead of /public (common on shared cPanel hosting). It forwards all
+#  traffic into /public so application code stays outside the web root.
+#
+#  If you can set DocumentRoot to the /public folder, do that instead and this
+#  file is not needed.
+# =============================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Allow the installer to be reached at /install during setup.
+    RewriteRule ^install(/.*)?$ public/install$1 [L]
+
+    # Send everything into /public.
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Hard-deny direct web access to sensitive locations.
+<FilesMatch "(^\.env|config\.php|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes

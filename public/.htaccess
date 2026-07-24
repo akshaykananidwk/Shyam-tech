@@ -1,0 +1,45 @@
+# =============================================================================
+#  S.M. E-Commerce — front-controller routing + hardening
+#  This file lives in /public, which should be your web root / DocumentRoot.
+# =============================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If the app is served from a sub-folder, uncomment and set the base:
+    # RewriteBase /
+
+    # Let the installer run directly (it is a self-contained folder).
+    RewriteRule ^install(/.*)?$ - [L]
+
+    # Serve real files/directories as-is (assets, uploads).
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else goes to the front controller (SEO-friendly URLs).
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# ---- Security headers -------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-XSS-Protection "1; mode=block"
+    # Permissions-Policy limits powerful features by default.
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ---- Block execution of PHP inside the uploads folder -----------------------
+<IfModule mod_rewrite.c>
+    RewriteRule ^uploads/.*\.(php|phtml|phar|php[0-9])$ - [F]
+</IfModule>
+
+# ---- Disable directory listing ---------------------------------------------
+Options -Indexes
+
+# ---- Deny access to dotfiles ------------------------------------------------
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
